@@ -700,6 +700,134 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <!-- FIN EXPLICACIÓN PERSONALIZADA -->
 
+<!-- INICIO CALCULADORA MKM AI -->
+<style>
+.mkm-calc {
+  padding: 70px 5%;
+  background: linear-gradient(145deg,#06152c,#102d50);
+  color: white;
+}
+.mkm-calc-box {
+  max-width: 680px;
+  margin: auto;
+  padding: 30px;
+  background: #112f50;
+  border: 1px solid #38bdf8;
+  border-radius: 24px;
+  box-shadow: 0 0 35px #00c8ff18;
+}
+.mkm-calc h2 {
+  text-align: center;
+  font-size: clamp(26px,5vw,38px);
+}
+.mkm-calc p {
+  text-align: center;
+  color: #c4d9eb;
+}
+.mkm-calc label {
+  display: block;
+  margin: 22px 0 8px;
+  font-weight: bold;
+}
+.mkm-calc input {
+  width: 100%;
+  accent-color: #38d8ff;
+}
+.mkm-calc-output {
+  margin-top: 28px;
+  padding: 25px 15px;
+  text-align: center;
+  border-radius: 18px;
+  background: #09243f;
+  border: 1px solid #38bdf8;
+}
+.mkm-calc-output strong {
+  display: block;
+  font-size: clamp(32px,7vw,52px);
+  color: #67e8f9;
+}
+.mkm-calc-note {
+  font-size: 12px;
+  line-height: 1.6;
+}
+</style>
+
+<section class="mkm-calc" id="calculadora-mkm">
+  <h2>¿Cuánto tiempo podría ahorrar tu negocio?</h2>
+  <p>
+    Descubre el potencial de automatizar
+    parte de tu atención al cliente.
+  </p>
+
+  <div class="mkm-calc-box">
+    <label for="calc-consultas">
+      Consultas diarias:
+      <span id="calc-consultas-valor">30</span>
+    </label>
+    <input id="calc-consultas" type="range"
+           min="5" max="100" step="5" value="30">
+
+    <label for="calc-minutos">
+      Minutos por consulta:
+      <span id="calc-minutos-valor">5</span>
+    </label>
+    <input id="calc-minutos" type="range"
+           min="1" max="15" value="5">
+
+    <label for="calc-porcentaje">
+      Porcentaje potencialmente automatizable:
+      <span id="calc-porcentaje-valor">60</span>%
+    </label>
+    <input id="calc-porcentaje" type="range"
+           min="10" max="90" step="10" value="60">
+
+    <div class="mkm-calc-output" aria-live="polite">
+      <div>Ahorro potencial mensual</div>
+      <strong id="calc-resultado">45 horas</strong>
+      <div>de tiempo de atención</div>
+    </div>
+
+    <p class="mkm-calc-note">
+      Estimación basada en 30 días al mes.
+      El ahorro real depende del volumen de
+      consultas, los procesos y la implementación.
+      No es una garantía de resultados.
+    </p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const consultas = document.getElementById('calc-consultas');
+  const minutos = document.getElementById('calc-minutos');
+  const porcentaje = document.getElementById('calc-porcentaje');
+
+  function actualizarCalculadora() {
+    const c = Number(consultas.value);
+    const m = Number(minutos.value);
+    const p = Number(porcentaje.value);
+
+    document.getElementById('calc-consultas-valor').textContent = c;
+    document.getElementById('calc-minutos-valor').textContent = m;
+    document.getElementById('calc-porcentaje-valor').textContent = p;
+
+    const horas = c * m * 30 * (p / 100) / 60;
+
+    document.getElementById('calc-resultado').textContent =
+      horas.toLocaleString('es-PE', {
+        maximumFractionDigits: 1
+      }) + ' horas';
+  }
+
+  [consultas, minutos, porcentaje].forEach(function (control) {
+    control.addEventListener('input', actualizarCalculadora);
+  });
+
+  actualizarCalculadora();
+})();
+</script>
+<!-- FIN CALCULADORA MKM AI -->
+
 <body>
 <header><div class="wrap top"><a href="#inicio" class="brand" aria-label="MKM AI, inicio">MKM <span>AI</span></a><nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav></div></header>
 <main>
