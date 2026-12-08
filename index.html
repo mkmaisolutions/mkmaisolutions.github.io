@@ -76,6 +76,258 @@ header{box-shadow:0 8px 40px #0003}.brand{filter:drop-shadow(0 0 15px #35d8ff66)
 }
 </style>
 
+<!-- DEMOSTRACIÓN INTERACTIVA MKM AI -->
+<section id="demo-mkm" class="demo-mkm">
+  <div class="demo-heading">
+    <span class="demo-label">✦ EXPERIENCIA INTERACTIVA</span>
+    <h2>Descubre cómo atiende un asistente inteligente</h2>
+    <p>Explora ejemplos de conversaciones automatizadas para diferentes negocios.</p>
+  </div>
+
+  <div class="demo-panel">
+    <div class="demo-tabs">
+      <button type="button" class="demo-tab active" data-demo="vet">🐾 Veterinaria</button>
+      <button type="button" class="demo-tab" data-demo="beauty">✨ Estética</button>
+      <button type="button" class="demo-tab" data-demo="clean">🧼 Limpieza</button>
+    </div>
+
+    <div class="demo-chat">
+      <div class="demo-chat-head">
+        <span class="demo-avatar">🤖</span>
+        <div>
+          <strong>Asistente MKM AI</strong>
+          <small>Demostración interactiva</small>
+        </div>
+      </div>
+      <div id="demo-messages" class="demo-messages" aria-live="polite"></div>
+      <button type="button" id="demo-send" class="demo-send">
+        💬 Simular mensaje del cliente
+      </button>
+      <p class="demo-disclaimer">
+        Ejemplo ilustrativo. No es una conversación con IA en tiempo real.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+.demo-mkm {
+  padding: 90px 6%;
+  background: radial-gradient(
+    ellipse at top,
+    #103c65 0%,
+    #061326 70%
+  );
+  color: white;
+  text-align: center;
+}
+
+.demo-heading {
+  max-width: 760px;
+  margin: 0 auto 35px;
+}
+
+.demo-label {
+  color: #67e8f9;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.demo-heading h2 {
+  font-size: clamp(27px, 5vw, 45px);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.demo-heading p {
+  color: #b9cfe2;
+}
+
+.demo-panel {
+  max-width: 620px;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #3576a0;
+  border-radius: 24px;
+  background: rgba(10, 35, 65, .8);
+  box-shadow: 0 0 45px #00d9ff20;
+}
+
+.demo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.demo-tab {
+  padding: 12px 15px;
+  border: 1px solid #356080;
+  border-radius: 30px;
+  background: #102d4d;
+  color: white;
+  cursor: pointer;
+}
+
+.demo-tab.active {
+  background: #67e8f9;
+  color: #062039;
+  font-weight: bold;
+}
+
+.demo-chat {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #081b31;
+  text-align: left;
+}
+
+.demo-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: #123858;
+}
+
+.demo-avatar {
+  font-size: 30px;
+}
+
+.demo-chat-head small {
+  display: block;
+  color: #a6d9ed;
+  margin-top: 4px;
+}
+
+.demo-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 180px;
+  padding: 20px;
+}
+
+.demo-bubble {
+  max-width: 88%;
+  padding: 13px 16px;
+  border-radius: 17px;
+  line-height: 1.5;
+  animation: demoAppear .35s ease;
+}
+
+.demo-bubble.bot {
+  align-self: flex-start;
+  background: #194366;
+}
+
+.demo-bubble.client {
+  align-self: flex-end;
+  background: #087e74;
+}
+
+.demo-send {
+  display: block;
+  width: calc(100% - 36px);
+  margin: 0 18px 15px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #38bdf8, #67e8f9);
+  color: #062039;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.demo-disclaimer {
+  padding: 0 16px 16px;
+  color: #9eb9cc;
+  font-size: 12px;
+  text-align: center;
+}
+
+@keyframes demoAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .demo-mkm { padding: 65px 4%; }
+  .demo-panel { padding: 12px; }
+  .demo-tab { font-size: 12px; padding: 10px; }
+}
+</style>
+
+<script>
+(() => {
+  const conversations = {
+    vet: [
+      "¡Hola! 🐾 Bienvenido a nuestra veterinaria. ¿Cómo podemos ayudarte?",
+      "Quisiera reservar una cita para mi mascota.",
+      "¡Con gusto! ¿Qué servicio necesita tu mascota?"
+    ],
+    beauty: [
+      "¡Bienvenida! ✨ ¿Deseas conocer nuestros tratamientos?",
+      "Quisiera información sobre una limpieza facial.",
+      "¡Claro! ¿Te gustaría solicitar una evaluación?"
+    ],
+    clean: [
+      "¡Hola! 🧼 Gracias por contactarnos. ¿Qué necesitas limpiar?",
+      "Quiero cotizar la limpieza de un sofá.",
+      "Perfecto. ¿En qué distrito necesitas el servicio?"
+    ]
+  };
+
+  const messages = document.getElementById("demo-messages");
+  const send = document.getElementById("demo-send");
+  const tabs = document.querySelectorAll(".demo-tab");
+
+  if (!messages || !send) return;
+
+  let current = "vet";
+  let step = 0;
+
+  function bubble(text, type) {
+    const element = document.createElement("div");
+    element.className = "demo-bubble " + type;
+    element.textContent = text;
+    messages.appendChild(element);
+  }
+
+  function reset() {
+    messages.replaceChildren();
+    bubble(conversations[current][0], "bot");
+    step = 0;
+    send.textContent = "💬 Simular mensaje del cliente";
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      current = tab.dataset.demo;
+      tabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      reset();
+    });
+  });
+
+  send.addEventListener("click", () => {
+    if (step === 0) {
+      bubble(conversations[current][1], "client");
+      bubble(conversations[current][2], "bot");
+      step = 1;
+      send.textContent = "↻ Reiniciar demostración";
+    } else {
+      reset();
+    }
+  });
+
+  reset();
+})();
+</script>
+<!-- FIN DEMOSTRACIÓN MKM AI -->
+
 <body>
 <header><div class="wrap top"><a href="#inicio" class="brand" aria-label="MKM AI, inicio">MKM <span>AI</span></a><nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav></div></header>
 <main>
