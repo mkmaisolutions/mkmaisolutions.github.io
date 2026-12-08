@@ -646,6 +646,60 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<!-- EXPLICACIÓN PERSONALIZADA MKM AI -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('mkm-diagnostic-form');
+  const result = document.getElementById('mkm-diagnostic-result');
+
+  if (!form || !result) return;
+
+  const explanation = document.createElement('div');
+  explanation.id = 'mkm-explanation';
+  explanation.style.cssText =
+    'margin:20px 0;padding:20px;border-radius:16px;' +
+    'background:#0b2947;border:1px solid #38bdf8;' +
+    'color:#e0f2fe;line-height:1.7;';
+
+  const whatsapp = document.getElementById('mkm-result-whatsapp');
+  if (whatsapp) {
+    result.insertBefore(explanation, whatsapp);
+  } else {
+    result.appendChild(explanation);
+  }
+
+  form.addEventListener('submit', function () {
+    const goal = document.getElementById('mkm-goal')?.value;
+    const volume = document.getElementById('mkm-volume')?.value;
+
+    let message = '';
+
+    if (goal === 'integraciones') {
+      message =
+        'Recomendamos una evaluación Empresarial porque ' +
+        'necesitas conectar sistemas o procesos avanzados.';
+    } else if (volume === 'muchas') {
+      message =
+        'Recibes más de 30 consultas diarias. ' +
+        'Por ese volumen, recomendamos evaluar una ' +
+        'solución Empresarial con mayor capacidad.';
+    } else if (goal === 'respuestas') {
+      message =
+        'Tu prioridad es responder preguntas frecuentes. ' +
+        'El plan Emprendedor puede ser un buen punto de partida.';
+    } else {
+      message =
+        'Necesitas captar clientes, preparar cotizaciones ' +
+        'u organizar citas. El plan Negocio contempla ' +
+        'estas funciones básicas.';
+    }
+
+    explanation.textContent = '💡 ¿Por qué este plan? ' + message;
+  });
+});
+</script>
+<!-- FIN EXPLICACIÓN PERSONALIZADA -->
+
 <body>
 <header><div class="wrap top"><a href="#inicio" class="brand" aria-label="MKM AI, inicio">MKM <span>AI</span></a><nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav></div></header>
 <main>
