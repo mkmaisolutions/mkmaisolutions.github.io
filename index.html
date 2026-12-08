@@ -592,7 +592,16 @@ header{box-shadow:0 8px 40px #0003}.brand{filter:drop-shadow(0 0 15px #35d8ff66)
     const goal=document.getElementById('mkm-goal').value;
     const volume=document.getElementById('mkm-volume').value;
     if(!business||!goal||!volume)return;
-    const key=goal==='integraciones'?'empresarial':(goal==='respuestas'?'emprendedor':'negocio');
+    
+const key =
+  goal === 'integraciones'
+    ? 'empresarial'
+    : volume === 'muchas'
+      ? 'empresarial'
+      : goal === 'respuestas'
+        ? 'emprendedor'
+        : 'negocio';
+
     const selected=plans[key];
     document.getElementById('mkm-result-plan').textContent=selected.name;
     document.getElementById('mkm-result-description').textContent=selected.description;
