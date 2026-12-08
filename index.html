@@ -629,6 +629,14 @@ header{box-shadow:0 8px 40px #0003}.brand{filter:drop-shadow(0 0 15px #35d8ff66)
 }
 </style>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll('a[href="#planes"]').forEach(function (enlace) {
+    enlace.setAttribute("href", "#planes-detallados");
+  });
+});
+</script>
+
 <body>
 <header><div class="wrap top"><a href="#inicio" class="brand" aria-label="MKM AI, inicio">MKM <span>AI</span></a><nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav></div></header>
 <main>
