@@ -828,6 +828,68 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <!-- FIN CALCULADORA MKM AI -->
 
+<!-- BOTÓN DE CONTACTO DESDE CALCULADORA -->
+<style>
+.mkm-calc-contact {
+  display: block;
+  margin: 22px auto 0;
+  padding: 17px 20px;
+  max-width: 420px;
+  border-radius: 14px;
+  background: #16c86a;
+  color: #06251a !important;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 8px 25px #16c86a33;
+}
+.mkm-calc-contact:hover {
+  background: #34e486;
+}
+</style>
+
+<script>
+(function () {
+  const calc = document.querySelector('.mkm-calc-box');
+  if (!calc || document.getElementById('mkm-calc-contact')) return;
+
+  const boton = document.createElement('a');
+  boton.id = 'mkm-calc-contact';
+  boton.className = 'mkm-calc-contact';
+  boton.href = 'https://wa.me/51960601873';
+  boton.target = '_blank';
+  boton.rel = 'noopener noreferrer';
+  boton.textContent = '💬 Quiero ahorrar este tiempo';
+
+  const nota = calc.querySelector('.mkm-calc-note');
+  if (nota) {
+    calc.insertBefore(boton, nota);
+  } else {
+    calc.appendChild(boton);
+  }
+
+  boton.addEventListener('click', function () {
+    const consultas = document.getElementById('calc-consultas').value;
+    const minutos = document.getElementById('calc-minutos').value;
+    const porcentaje = document.getElementById('calc-porcentaje').value;
+    const resultado = document.getElementById('calc-resultado').textContent;
+
+    const mensaje =
+      'Hola, vengo de la calculadora de MKM AI.\n' +
+      'Consultas diarias: ' + consultas + '.\n' +
+      'Minutos por consulta: ' + minutos + '.\n' +
+      'Porcentaje estimado automatizable: ' + porcentaje + '%.\n' +
+      'Ahorro potencial mensual: ' + resultado + '.\n' +
+      'Quisiera conocer una solución para mi negocio.';
+
+    boton.href =
+      'https://wa.me/51960601873?text=' +
+      encodeURIComponent(mensaje);
+  });
+})();
+</script>
+<!-- FIN BOTÓN DE CONTACTO -->
+
 <body>
 <header><div class="wrap top"><a href="#inicio" class="brand" aria-label="MKM AI, inicio">MKM <span>AI</span></a><nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav></div></header>
 <main>
