@@ -35,6 +35,47 @@ header{box-shadow:0 8px 40px #0003}.brand{filter:drop-shadow(0 0 15px #35d8ff66)
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
 </head>
+ 
+<a href="https://wa.me/51960601873?text=Hola%2C%20vengo%20de%20la%20web%20de%20MKM%20AI%20y%20quiero%20informaci%C3%B3n."
+   class="mkm-whatsapp"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Hablar con MKM AI por WhatsApp">
+  <span>💬</span> Habla con nuestra IA
+</a>
+
+<style>
+.mkm-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 19px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #25d366, #00bfa5);
+  color: #fff;
+  font: 700 14px Arial, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 0 22px #25d36680;
+  animation: mkmPulse 2.5s infinite;
+}
+@keyframes mkmPulse {
+  0%, 100% { box-shadow: 0 0 12px #25d36680; }
+  50% { box-shadow: 0 0 30px #25d366cc; }
+}
+@media (max-width: 480px) {
+  .mkm-whatsapp {
+    right: 12px;
+    bottom: 15px;
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+}
+</style>
+
 <body>
 <header><div class="wrap top"><a href="#inicio" class="brand" aria-label="MKM AI, inicio">MKM <span>AI</span></a><nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav></div></header>
 <main>
