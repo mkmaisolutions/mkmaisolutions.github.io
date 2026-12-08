@@ -515,6 +515,98 @@ header{box-shadow:0 8px 40px #0003}.brand{filter:drop-shadow(0 0 15px #35d8ff66)
     display: none !important;
   }
 </style>
+<!-- INICIO DIAGNÓSTICO MKM AI -->
+<section id="diagnostico-mkm" class="mkm-diagnostic">
+  <div class="mkm-diagnostic-inner">
+    <span class="mkm-diagnostic-tag">✦ DIAGNÓSTICO GRATUITO</span>
+    <h2>Descubre qué puede automatizar tu negocio</h2>
+    <p>Responde tres preguntas y recibe una recomendación inicial. Sin registro ni compromiso.</p>
+    <form id="mkm-diagnostic-form" class="mkm-diagnostic-form">
+      <label for="mkm-business">¿Qué tipo de negocio tienes?</label>
+      <select id="mkm-business" required>
+        <option value="">Selecciona tu negocio</option>
+        <option>Veterinaria o pet shop</option>
+        <option>Clínica estética o salud</option>
+        <option>Servicios de limpieza</option>
+        <option>Tienda o comercio</option>
+        <option>Restaurante</option>
+        <option>Otro negocio</option>
+      </select>
+      <label for="mkm-goal">¿Qué te gustaría mejorar?</label>
+      <select id="mkm-goal" required>
+        <option value="">Selecciona una necesidad</option>
+        <option value="respuestas">Responder consultas y preguntas frecuentes</option>
+        <option value="clientes">Captar datos y cotizar automáticamente</option>
+        <option value="citas">Organizar solicitudes de citas</option>
+        <option value="integraciones">Conectar sistemas y automatizar varios procesos</option>
+      </select>
+      <label for="mkm-volume">¿Cuántas consultas recibes al día aproximadamente?</label>
+      <select id="mkm-volume" required>
+        <option value="">Selecciona una cantidad</option>
+        <option value="pocas">Menos de 10</option>
+        <option value="medias">Entre 10 y 30</option>
+        <option value="muchas">Más de 30</option>
+      </select>
+      <button type="submit" class="mkm-diagnostic-submit">✨ Ver mi recomendación</button>
+    </form>
+    <div id="mkm-diagnostic-result" class="mkm-diagnostic-result" hidden aria-live="polite">
+      <span>RECOMENDACIÓN ORIENTATIVA</span>
+      <h3 id="mkm-result-plan"></h3>
+      <p id="mkm-result-description"></p>
+      <a id="mkm-result-whatsapp" target="_blank" rel="noopener noreferrer">💬 Solicitar cotización por WhatsApp</a>
+      <small>El precio y las funciones definitivas se confirman tras evaluar el proyecto. Las herramientas de terceros pueden tener costos adicionales.</small>
+    </div>
+  </div>
+</section>
+<style>
+.mkm-diagnostic{padding:85px 5%;color:#fff;background:radial-gradient(ellipse at top,#123b62,#061326 75%);text-align:center}
+.mkm-diagnostic-inner{max-width:720px;margin:auto}
+.mkm-diagnostic-tag{font-size:12px;letter-spacing:2px;color:#67e8f9;font-weight:800}
+.mkm-diagnostic h2{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:16px 0}
+.mkm-diagnostic-inner>p{color:#bfd2e4;margin:0 auto 26px}
+.mkm-diagnostic-form{display:grid;gap:12px;text-align:left;padding:26px;border:1px solid #32618a;border-radius:22px;background:#0c2746;box-shadow:0 0 36px #00d9ff1c}
+.mkm-diagnostic-form label{font-size:14px;font-weight:700;color:#e5f5ff}
+.mkm-diagnostic-form select{width:100%;padding:14px;border-radius:11px;border:1px solid #507a9b;background:#071b31;color:#fff;font-size:15px;margin-bottom:10px}
+.mkm-diagnostic-submit{border:0;border-radius:12px;padding:16px;font-size:15px;font-weight:800;color:#062039;background:linear-gradient(120deg,#38bdf8,#67e8f9);cursor:pointer}
+.mkm-diagnostic-result{margin-top:22px;padding:24px;border:1px solid #49cce6;border-radius:20px;background:#102f50;text-align:left}
+.mkm-diagnostic-result[hidden]{display:none}
+.mkm-diagnostic-result>span{color:#67e8f9;letter-spacing:1px;font-size:12px;font-weight:800}
+.mkm-diagnostic-result h3{font-size:26px;margin:12px 0}
+.mkm-diagnostic-result p{color:#d4e7f3}
+.mkm-diagnostic-result a{display:block;text-align:center;background:#1fc96b;color:#062b1c;padding:15px;border-radius:12px;font-weight:800;text-decoration:none;margin:18px 0}
+.mkm-diagnostic-result small{display:block;color:#b9cddd;line-height:1.5}
+@media(max-width:480px){.mkm-diagnostic{padding:60px 4%}.mkm-diagnostic-form{padding:18px}}
+</style>
+<script>
+(function(){
+  const form=document.getElementById('mkm-diagnostic-form');
+  if(!form)return;
+  const plans={
+    emprendedor:{name:'Emprendedor · desde S/199',description:'Ideal para comenzar con respuestas automáticas e información sobre tus servicios. Mantenimiento opcional desde S/49 al mes.'},
+    negocio:{name:'Negocio · desde S/399',description:'Orientado a recopilar datos, preparar cotizaciones orientativas y organizar solicitudes de citas. Mantenimiento opcional desde S/99 al mes.'},
+    empresarial:{name:'Empresarial · desde S/799',description:'Para procesos más complejos e integraciones compatibles, sujetos a evaluación técnica. Mantenimiento opcional desde S/199 al mes.'}
+  };
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    const business=document.getElementById('mkm-business').value;
+    const goal=document.getElementById('mkm-goal').value;
+    const volume=document.getElementById('mkm-volume').value;
+    if(!business||!goal||!volume)return;
+    const key=goal==='integraciones'?'empresarial':(goal==='respuestas'?'emprendedor':'negocio');
+    const selected=plans[key];
+    document.getElementById('mkm-result-plan').textContent=selected.name;
+    document.getElementById('mkm-result-description').textContent=selected.description;
+    const volumeLabel=document.getElementById('mkm-volume').selectedOptions[0].textContent;
+    const goalLabel=document.getElementById('mkm-goal').selectedOptions[0].textContent;
+    const message='Hola, vengo del diagnóstico de la web de MKM AI. Mi negocio es: '+business+'. Necesito: '+goalLabel+'. Recibo '+volumeLabel.toLowerCase()+' consultas al día. Me recomendaron el plan '+selected.name+'. Quisiera una cotización y confirmar qué incluye.';
+    document.getElementById('mkm-result-whatsapp').href='https://wa.me/51960601873?text='+encodeURIComponent(message);
+    const result=document.getElementById('mkm-diagnostic-result');
+    result.hidden=false;
+    result.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+<!-- FIN DIAGNÓSTICO MKM AI -->
 
 <body>
 <header><div class="wrap top"><a href="#inicio" class="brand" aria-label="MKM AI, inicio">MKM <span>AI</span></a><nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav></div></header>
